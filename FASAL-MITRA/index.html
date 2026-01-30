@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">FASAL MITRA - Farmer App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 380px;
+            height: 100%;
+            max-height: 820px;
+            background: #1f2937;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background: #1f2937;
+            border-radius: 0 0 20px 20px;
+            z-index: 100;
+        }
+
+        .phone-frame::after {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 6px;
+            background: #374151;
+            border-radius: 10px;
+            z-index: 101;
+        }
+
+        .app-container {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 50%, #1a472a 100%);
+            position: relative;
+            overflow: hidden;
+            border-radius: 32px;
+        }
+
+        .screen {
+            display: none;
+            height: 100%;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card-dark {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            transition: all 0.3s ease;
+        }
+
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #f59e0b;
+            transform: translateY(-4px);
+        }
+
+        .nav-item.active svg {
+            fill: #f59e0b;
+        }
+
+        .feature-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        .weather-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .mic-btn {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(245, 158, 11, 0.6);
+            }
+        }
+
+        .status-online {
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.5s ease-out forwards;
+        }
+
+        .animate-bounce-in {
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        .shimmer-effect {
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite;
+        }
+
+        .stagger-1 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .stagger-2 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .stagger-3 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .stagger-4 {
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+
+        .stagger-5 {
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        .stagger-6 {
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+
+        .stagger-7 {
+            animation-delay: 0.7s;
+            opacity: 0;
+        }
+
+        .stagger-8 {
+            animation-delay: 0.8s;
+            opacity: 0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+    </style>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full m-0 p-0">
+    <div class="phone-frame">
+        <div class="app-container"><!-- Login Screen -->
+            <div id="loginScreen" class="screen active">
+                <div class="h-full flex flex-col justify-center px-6"><!-- Logo -->
+                    <div class="text-center mb-8">
+                        <div
+                            class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg animate-bounce-in">
+                            <svg class="w-14 h-14 text-white" fill="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                        </div>
+                        <h1 id="appTitle" class="text-3xl font-bold text-white mb-2 animate-fade-in stagger-1">FASAL
+                            MITRA</h1>
+                        <p class="text-amber-200 text-sm animate-fade-in stagger-2" data-translate="subtitle">Farmer's
+                            Trusted Companion</p>
+                    </div><!-- Language Selector -->
+                    <div class="glass-card-dark p-3 mb-6 flex justify-center gap-3"><button onclick="setLanguage('te')"
+                            class="lang-btn px-4 py-2 rounded-full text-sm font-medium bg-amber-500 text-white"
+                            data-lang="te">తెలుగు</button> <button onclick="setLanguage('en')"
+                            class="lang-btn px-4 py-2 rounded-full text-sm font-medium bg-white/20 text-white hover:bg-white/30"
+                            data-lang="en">English</button> <button onclick="setLanguage('hi')"
+                            class="lang-btn px-4 py-2 rounded-full text-sm font-medium bg-white/20 text-white hover:bg-white/30"
+                            data-lang="hi">हिंदी</button>
+                    </div><!-- Login Form -->
+                    <div class="glass-card p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4 text-center" data-translate="login">🌾 Login
+                        </h2>
+                        <div class="space-y-4">
+                            <div><label class="block text-sm font-medium text-gray-600 mb-1"
+                                    data-translate="mobileNumber">Mobile Number</label> <input type="tel"
+                                    placeholder="Enter 10 digit number"
+                                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition"
+                                    data-translate-placeholder="mobileNumberPlaceholder">
+                            </div>
+                            <div><label class="block text-sm font-medium text-gray-600 mb-1"
+                                    data-translate="password">Password</label> <input type="password"
+                                    placeholder="Enter password"
+                                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none transition"
+                                    data-translate-placeholder="passwordPlaceholder">
+                            </div><button onclick="showScreen('dashboard')"
+                                class="w-full gradient-btn text-white font-semibold py-3 rounded-xl"> <span
+                                    data-translate="login">Login</span> → </button>
+                            <div class="text-center"><a href="#" class="text-amber-600 text-sm hover:underline"
+                                    data-translate="forgotPassword">Forgot Password?</a>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center text-white/60 text-xs mt-6">© 2024 Rythu Mitra. All rights reserved.</p>
+                </div>
+            </div><!-- Dashboard Screen -->
+            <div id="dashboard" class="screen"><!-- Header -->
+                <div class="px-4 pt-6 pb-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-amber-200 text-sm" data-translate="goodMorning">🌅 Good Morning</p>
+                            <h1 id="welcomeMsg" class="text-xl font-bold text-white" data-translate="welcomeUser">
+                                Ramaiah గారు!</h1>
+                        </div>
+                        <div class="flex items-center gap-3"><button onclick="showScreen('voiceAssistant')"
+                                class="w-10 h-10 rounded-full bg-amber-500 flex items-center justify-center mic-btn">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z" />
+                                </svg></button> <button onclick="showScreen('alerts')"
+                                class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center relative">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                                </svg><span
+                                    class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full pulse-dot"></span>
+                            </button>
+                        </div>
+                    </div><!-- Weather Quick View -->
+                    <div class="glass-card-dark p-4 mb-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3"><span class="text-4xl weather-icon">☀️</span>
+                                <div>
+                                    <p class="text-2xl font-bold text-white">32°C</p>
+                                    <p class="text-amber-200 text-sm" data-translate="weatherQuick">Sunny • Vijayawada
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-white/80 text-sm">💧 65% <span data-translate="humidity">Humidity</span>
+                                </p>
+                                <p class="text-white/80 text-sm">💨 12 km/h <span data-translate="wind">Wind</span></p>
+                            </div>
+                        </div>
+                    </div><!-- Market Prices Quick View -->
+                    <div class="glass-card p-4 mb-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-semibold text-gray-800" data-translate="todayMarket">📊 Today's Market
+                                Prices</h3><span class="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full"
+                                data-translate="live">Live</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-green-50 p-2 rounded-lg">
+                                <p class="text-lg">🌾</p>
+                                <p class="text-xs text-gray-600" data-translate="rice">Rice</p>
+                                <p class="font-bold text-green-600">₹2,450</p>
+                                <p class="text-xs text-green-500">↑ 3%</p>
+                            </div>
+                            <div class="bg-yellow-50 p-2 rounded-lg">
+                                <p class="text-lg">🌽</p>
+                                <p class="text-xs text-gray-600" data-translate="corn">Corn</p>
+                                <p class="font-bold text-yellow-600">₹1,890</p>
+                                <p class="text-xs text-yellow-500">→ 0%</p>
+                            </div>
+                            <div class="bg-red-50 p-2 rounded-lg">
+                                <p class="text-lg">🥜</p>
+                                <p class="text-xs text-gray-600" data-translate="groundnut">Groundnut</p>
+                                <p class="font-bold text-red-600">₹5,200</p>
+                                <p class="text-xs text-red-500">↓ 2%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- Feature Grid -->
+                <div class="px-4 pb-4">
+                    <h3 class="text-white font-semibold mb-3" data-translate="quickServices">🚀 Quick Services</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div onclick="showScreen('soilPassport')"
+                            class="feature-card glass-card p-4 text-center animate-slide-up stagger-1">
+                            <div
+                                class="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shimmer-effect">
+                                <span class="text-2xl">📋</span>
+                            </div>
+                            <p class="font-medium text-gray-800 text-sm" data-translate="soilPassport">Soil Passport</p>
+                            <p class="text-xs text-gray-500" data-translate="soilPassportDesc">Complete Land Data</p>
+                        </div>
+                        <div onclick="showScreen('community')"
+                            class="feature-card glass-card p-4 text-center animate-slide-up stagger-2">
+                            <div
+                                class="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                                <span class="text-2xl">👥</span>
+                            </div>
+                            <p class="font-medium text-gray-800 text-sm" data-translate="farmerCommunity">Farmer
+                                Community</p>
+                            <p class="text-xs text-gray-500" data-translate="communityDesc">Connect &amp; Learn</p>
+                        </div>
+                        <div onclick="showScreen('market')"
+                            class="feature-card glass-card p-4 text-center animate-slide-up stagger-3">
+                            <div
+                                class="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+                                <span class="text-2xl">🛒</span>
+                            </div>
+                            <p class="font-medium text-gray-800 text-sm" data-translate="farmConnect">Farm Connect</p>
+                            <p class="text-xs text-gray-500" data-translate="farmConnectDesc">Buy &amp; Sell</p>
+                        </div>
+                        <div onclick="showScreen('rental')"
+                            class="feature-card glass-card p-4 text-center animate-slide-up stagger-4">
+                            <div
+                                class="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center">
+                                <span class="text-2xl">🚜</span>
+                            </div>
+                            <p class="font-medium text-gray-800 text-sm" data-translate="equipmentRental">Equipment
+                                Rental</p>
+                            <p class="text-xs text-gray-500" data-translate="rentalDesc">Easy Booking</p>
+                        </div>
+                        <div onclick="showScreen('waste')"
+                            class="feature-card glass-card p-4 text-center animate-slide-up stagger-5">
+                            <div
+                                class="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center">
+                                <span class="text-2xl">♻️</span>
+                            </div>
+                            <p class="font-medium text-gray-800 text-sm" data-translate="wasteToEnergy">Waste to Energy
+                            </p>
+                            <p class="text-xs text-gray-500" data-translate="wasteDesc">Earn ₹500-2000</p>
+                        </div>
+                        <div onclick="showScreen('cropRecommendation')"
+                            class="feature-card glass-card p-4 text-center animate-slide-up stagger-6">
+                            <div
+                                class="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                                <span class="text-2xl">🌱</span>
+                            </div>
+                            <p class="font-medium text-gray-800 text-sm" data-translate="cropRecommendation">Crop
+                                Recommendation</p>
+                            <p class="text-xs text-gray-500" data-translate="cropRecoDesc">AI Powered</p>
+                        </div>
+                        <div onclick="showScreen('diseaseDetection')"
+                            class="feature-card glass-card p-4 text-center animate-slide-up stagger-7">
+                            <div
+                                class="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center">
+                                <span class="text-2xl">🔬</span>
+                            </div>
+                            <p class="font-medium text-gray-800 text-sm" data-translate="diseaseDetection">Disease
+                                Detection</p>
+                            <p class="text-xs text-gray-500" data-translate="diseaseDesc">Photo Scan</p>
+                        </div>
+                        <div onclick="showScreen('weather')"
+                            class="feature-card glass-card p-4 text-center animate-slide-up stagger-8">
+                            <div
+                                class="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                                <span class="text-2xl">🌤️</span>
+                            </div>
+                            <p class="font-medium text-gray-800 text-sm" data-translate="weatherReport">Weather Report
+                            </p>
+                            <p class="text-xs text-gray-500" data-translate="weatherDesc">7 Day Forecast</p>
+                        </div>
+                    </div>
+                </div><!-- Video Tutorials Section -->
+                <div class="px-4 pb-4">
+                    <h3 class="text-white font-semibold mb-3" data-translate="videoTutorials">📹 Video Tutorials</h3>
+                    <!-- Horizontal Scroll Container -->
+                    <div class="flex gap-3 overflow-x-auto pb-2"
+                        style="-webkit-overflow-scrolling: touch; scrollbar-width: none;"><!-- Tutorial 1 -->
+                        <div onclick="playVideo(1)"
+                            class="flex-shrink-0 w-64 glass-card rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+                            <div
+                                class="relative bg-gradient-to-br from-blue-500 to-blue-700 h-36 flex items-center justify-center">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div
+                                        class="w-16 h-16 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center">
+                                        <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewbox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                    </div>
+                                </div><span
+                                    class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded">3:45</span>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-semibold text-gray-800 text-sm mb-1" data-translate="tutorial1Title">How
+                                    to Use Soil Passport</h4>
+                                <p class="text-xs text-gray-500" data-translate="tutorial1Desc">Learn to check your soil
+                                    health</p>
+                                <div class="flex items-center gap-1 mt-2 text-xs text-gray-400"><span>👁️ 12.5K</span>
+                                    <span class="mx-1">•</span> <span data-translate="tutorialViews">views</span>
+                                </div>
+                            </div>
+                        </div><!-- Tutorial 2 -->
+                        <div onclick="playVideo(2)"
+                            class="flex-shrink-0 w-64 glass-card rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+                            <div
+                                class="relative bg-gradient-to-br from-green-500 to-green-700 h-36 flex items-center justify-center">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div
+                                        class="w-16 h-16 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center">
+                                        <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewbox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                    </div>
+                                </div><span
+                                    class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded">5:20</span>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-semibold text-gray-800 text-sm mb-1" data-translate="tutorial2Title">AI
+                                    Crop Recommendation</h4>
+                                <p class="text-xs text-gray-500" data-translate="tutorial2Desc">Get smart farming
+                                    suggestions</p>
+                                <div class="flex items-center gap-1 mt-2 text-xs text-gray-400"><span>👁️ 18.2K</span>
+                                    <span class="mx-1">•</span> <span data-translate="tutorialViews">views</span>
+                                </div>
+                            </div>
+                        </div><!-- Tutorial 3 -->
+                        <div onclick="playVideo(3)"
+                            class="flex-shrink-0 w-64 glass-card rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+                            <div
+                                class="relative bg-gradient-to-br from-purple-500 to-purple-700 h-36 flex items-center justify-center">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div
+                                        class="w-16 h-16 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center">
+                                        <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewbox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                    </div>
+                                </div><span
+                                    class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded">4:10</span>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-semibold text-gray-800 text-sm mb-1" data-translate="tutorial3Title">
+                                    Disease Detection Guide</h4>
+                                <p class="text-xs text-gray-500" data-translate="tutorial3Desc">Scan and identify plant
+                                    diseases</p>
+                                <div class="flex items-center gap-1 mt-2 text-xs text-gray-400"><span>👁️ 9.8K</span>
+                                    <span class="mx-1">•</span> <span data-translate="tutorialViews">views</span>
+                                </div>
+                            </div>
+                        </div><!-- Tutorial 4 -->
+                        <div onclick="playVideo(4)"
+                            class="flex-shrink-0 w-64 glass-card rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+                            <div
+                                class="relative bg-gradient-to-br from-amber-500 to-amber-700 h-36 flex items-center justify-center">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div
+                                        class="w-16 h-16 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center">
+                                        <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewbox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z" />
+                                        </svg>
+                                    </div>
+                                </div><span
+                                    class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded">6:35</span>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-semibold text-gray-800 text-sm mb-1" data-translate="tutorial4Title">
+                                    Market Connect Tutorial</h4>
+                                <p class="text-xs text-gray-500" data-translate="tutorial4Desc">Buy &amp; sell crops
+                                    easily</p>
+                                <div class="flex items-center gap-1 mt-2 text-xs text-gray-400"><span>👁️ 15.3K</span>
+                                    <span class="mx-1">•</span> <span data-translate="tutorialViews">views</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- Soil Passport Screen -->
+            <div id="soilPassport" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white" data-translate="soilPassportTitle">📋 Soil Passport
+                        </h1>
+                    </div><!-- Simple Summary Card -->
+                    <div
+                        class="bg-gradient-to-br from-green-400 to-green-600 rounded-xl p-5 mb-4 text-white animate-slide-up stagger-1">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center text-3xl">
+                                😊
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold" data-translate="soilHealth">మీ మట్టి ఆరోగ్యం</h3>
+                                <p class="text-white/90" data-translate="veryGood">చాలా మంచిది!</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/20 rounded-lg p-4 backdrop-blur-sm">
+                            <div class="text-center mb-2">
+                                <p class="text-4xl font-bold">82/100</p>
+                                <p class="text-sm text-white/90" data-translate="healthScore">ఆరోగ్య స్కోరు</p>
+                            </div>
+                            <div class="w-full bg-white/30 rounded-full h-3">
+                                <div class="bg-white h-3 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+                    </div><!-- Best Crops for Your Soil -->
+                    <div class="glass-card p-5 mb-4 animate-slide-up stagger-2">
+                        <div class="flex items-center gap-2 mb-4"><span class="text-2xl">🌾</span>
+                            <h3 class="font-semibold text-gray-800 text-lg" data-translate="bestCrops">మీ మట్టి అనుకూ
+                                పంటలు</h3>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="bg-green-50 p-3 rounded-xl text-center border-2 border-green-200"><span
+                                    class="text-3xl mb-1 block">🌾</span>
+                                <p class="font-bold text-green-700 text-sm" data-translate="paddy">వరి</p>
+                                <p class="text-xs text-green-600" data-translate="best">Best</p>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded-xl text-center border-2 border-blue-200"><span
+                                    class="text-3xl mb-1 block">🌿</span>
+                                <p class="font-bold text-blue-700 text-sm" data-translate="cotton">పత్తి</p>
+                                <p class="text-xs text-blue-600" data-translate="good">Good</p>
+                            </div>
+                            <div class="bg-amber-50 p-3 rounded-xl text-center border-2 border-amber-200"><span
+                                    class="text-3xl mb-1 block">🎋</span>
+                                <p class="font-bold text-amber-700 text-sm" data-translate="sugarcane">చెరకు</p>
+                                <p class="text-xs text-amber-600" data-translate="good">Good</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- Crop Recommendation Screen -->
+            <div id="cropRecommendation" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white" data-translate="cropRecommendation">🌱 Crop
+                            Recommendation</h1>
+                    </div>
+                    <div class="glass-card p-5 mb-4">
+                        <h3 class="font-semibold text-gray-800 mb-4" data-translate="enterDetails">Enter Your Farm
+                            Details</h3>
+                        <div class="space-y-4">
+                            <div><label class="block text-sm font-medium text-gray-600 mb-1"
+                                    data-translate="location">📍 Location / District</label> <select
+                                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 outline-none">
+                                    <option data-translate="selectDistrict">Select District</option>
+                                    <option>Krishna</option>
+                                    <option>Guntur</option>
+                                    <option>West Godavari</option>
+                                    <option>East Godavari</option>
+                                    <option>Prakasam</option>
+                                </select>
+                            </div><button onclick="showCropResult()"
+                                class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2">
+                                <span>🤖</span> <span data-translate="getRecommendation">Get AI Recommendation</span>
+                            </button>
+                        </div>
+                    </div><!-- Result Card (Hidden initially) -->
+                    <div id="cropResult" class="glass-card p-5 hidden">
+                        <div class="flex items-center gap-2 mb-4"><span class="text-2xl">✨</span>
+                            <h3 class="font-semibold text-gray-800" data-translate="aiRecommendation">AI Recommendation
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- Disease Detection Screen -->
+            <div id="diseaseDetection" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white" data-translate="diseaseDetection">🔬 Disease Detection
+                        </h1>
+                    </div>
+                    <div class="glass-card p-5 mb-4">
+                        <h3 class="font-semibold text-gray-800 mb-4 text-center" data-translate="uploadPhoto">Upload
+                            Plant Photo</h3>
+                        <div id="uploadArea"
+                            class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center mb-4 cursor-pointer hover:border-green-500 transition"
+                            onclick="simulateUpload()">
+                            <div class="text-5xl mb-3">
+                                📸
+                            </div>
+                            <p class="text-gray-600 mb-2" data-translate="tapUpload">Tap to upload or take photo</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3"><button onclick="simulateUpload()"
+                                class="bg-green-100 text-green-700 font-medium py-3 rounded-xl flex items-center justify-center gap-2">
+                                <span>📷</span> <span data-translate="gallery">Gallery</span> </button> <button
+                                onclick="simulateUpload()"
+                                class="bg-blue-100 text-blue-700 font-medium py-3 rounded-xl flex items-center justify-center gap-2">
+                                <span>📸</span> <span data-translate="camera">Camera</span> </button>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- Weather Screen -->
+            <div id="weather" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3"><button onclick="showScreen('dashboard')"
+                                class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 19l-7-7 7-7" />
+                                </svg></button>
+                            <h1 class="text-xl font-bold text-white" data-translate="weatherReport"> ️ Weather Report
+                            </h1>
+                        </div><button onclick="showScreen('alerts')"
+                            class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center relative">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                            </svg><span
+                                class="absolute -top-1 -right-1 w-5 h-5 bg-white text-red-500 text-xs font-bold rounded-full flex items-center justify-center">1</span>
+                        </button>
+                    </div><!-- Current Weather -->
+                    <div class="glass-card p-5 mb-4">
+                        <div class="text-center mb-4">
+                            <p class="text-gray-500 text-sm">📍 Vijayawada, Andhra Pradesh</p>
+                            <div class="text-6xl my-4 weather-icon">
+                                ☀️
+                            </div>
+                            <p class="text-4xl font-bold text-gray-800">32°C</p>
+                            <p class="text-gray-600" data-translate="sunnyClear">Sunny &amp; Clear</p>
+                        </div>
+                    </div><!-- 7 Day Forecast -->
+                    <div class="glass-card p-5">
+                        <h3 class="font-semibold text-gray-800 mb-4" data-translate="sevenDayForecast">📅 7-Day Forecast
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between bg-amber-50 p-3 rounded-xl">
+                                <div class="flex items-center gap-3"><span class="text-2xl">☀️</span>
+                                    <div>
+                                        <p class="font-medium" data-translate="today">Today</p>
+                                        <p class="text-xs text-gray-500" data-translate="sunny">Sunny</p>
+                                    </div>
+                                </div>
+                                <p class="font-bold">32° / 24°</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- Weather Alerts Screen -->
+            <div id="alerts" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white" data-translate="weatherAlerts">⚠️ Weather Alerts</h1>
+                    </div><!-- Active Alert -->
+                    <div class="bg-gradient-to-r from-red-500 to-orange-500 rounded-xl p-4 mb-4 shadow-lg">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center"><span
+                                    class="text-2xl">🌧️</span>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white" data-translate="heavyRainAlert">Heavy Rain Alert!</p>
+                                <p class="text-white/80 text-sm" data-translate="activeNow">Active Now • Krishna
+                                    District</p>
+                            </div>
+                        </div>
+                        <p class="text-white/90 text-sm mb-3" data-translate="heavyRainDesc">Heavy rainfall expected in
+                            the next 24-48 hours. Take necessary precautions.</p>
+                    </div>
+                </div>
+            </div><!-- Community Screen -->
+            <div id="community" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white" data-translate="farmerCommunity">👥 Farmer Community
+                        </h1>
+                    </div><!-- Post Creation -->
+                    <div class="glass-card p-4 mb-4">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white font-bold">
+                                R
+                            </div><input type="text" data-translate-placeholder="askQuestion"
+                                placeholder="Ask a question or share tips..."
+                                class="flex-1 bg-gray-100 rounded-full px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                            <button
+                                class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center">
+                                <span>📝</span> </button>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- Market Screen -->
+            <div id="market" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white" data-translate="farmConnect">🛒 Farm Connect Market
+                        </h1>
+                    </div><!-- Search & Filter -->
+                    <div class="glass-card p-3 mb-4">
+                        <div class="flex gap-2"><input type="text" data-translate-placeholder="searchCrops"
+                                placeholder="Search crops, products..."
+                                class="flex-1 bg-gray-100 rounded-xl px-4 py-2 text-sm outline-none"> <button
+                                class="bg-amber-500 text-white px-4 rounded-xl">🔍</button>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- Equipment Rental Screen -->
+            <div id="rental" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white" data-translate="equipmentRental">🚜 Equipment Rental
+                        </h1>
+                    </div>
+                </div>
+            </div><!-- Waste to Energy Screen -->
+            <div id="waste" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white" data-translate="wasteToEnergy">♻️ Waste to Energy</h1>
+                    </div>
+                </div>
+            </div><!-- Settings Screen -->
+            <div id="settings" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white">⚙️ <span data-translate="settings">Settings</span></h1>
+                    </div><!-- Profile Card -->
+                    <div class="glass-card p-5 mb-4 animate-scale-in">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+                                R
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-gray-800 text-lg" data-translate="userName">Ramaiah Garu</h3>
+                                <p class="text-sm text-gray-500">+91 98765 43210</p>
+                                <p class="text-xs text-gray-400">📍 Vijayawada, Krishna District</p>
+                            </div><button onclick="showScreen('profile')" class="text-amber-600 hover:text-amber-700">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+                                </svg></button>
+                        </div>
+                    </div><!-- Language Selection -->
+                    <div class="glass-card p-5 mb-4">
+                        <div class="flex items-center gap-3 mb-4"><span class="text-2xl">🌐</span>
+                            <h3 class="font-semibold text-gray-800" data-translate="chooseLanguage">Choose Language</h3>
+                        </div>
+                        <div class="space-y-2"><button onclick="changeLanguage('te')"
+                                class="lang-option lang-option-te w-full flex items-center justify-between p-3 rounded-xl border-2 border-amber-500 bg-amber-50">
+                                <div class="flex items-center gap-3"><span class="text-xl">🇮🇳</span> <span
+                                        class="font-medium text-gray-800">తెలుగు (Telugu)</span>
+                                </div><span class="text-amber-600">✓</span>
+                            </button> <button onclick="changeLanguage('hi')"
+                                class="lang-option lang-option-hi w-full flex items-center justify-between p-3 rounded-xl border-2 border-gray-200 hover:border-amber-300 hover:bg-amber-50">
+                                <div class="flex items-center gap-3"><span class="text-xl">🇮🇳</span> <span
+                                        class="font-medium text-gray-800">हिंदी (Hindi)</span>
+                                </div><span class="text-gray-300">○</span>
+                            </button> <button onclick="changeLanguage('en')"
+                                class="lang-option lang-option-en w-full flex items-center justify-between p-3 rounded-xl border-2 border-gray-200 hover:border-amber-300 hover:bg-amber-50">
+                                <div class="flex items-center gap-3"><span class="text-xl">🇬🇧</span> <span
+                                        class="font-medium text-gray-800">English</span>
+                                </div><span class="text-gray-300">○</span>
+                            </button>
+                        </div>
+                    </div><!-- Theme Selection -->
+                    <div class="glass-card p-5 mb-4">
+                        <div class="flex items-center gap-3 mb-4"><span class="text-2xl">🎨</span>
+                            <h3 class="font-semibold text-gray-800" data-translate="changeTheme">Change Theme</h3>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3"><button onclick="setTheme('green')"
+                                class="theme-btn theme-green p-4 rounded-xl border-2 border-green-500 bg-green-50 flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-green-600"></div>
+                                <span class="text-xs font-medium text-gray-700" data-translate="green">Green</span>
+                                <span class="text-green-600">✓</span>
+                            </button> <button onclick="setTheme('blue')"
+                                class="theme-btn theme-blue p-4 rounded-xl border-2 border-gray-200 hover:border-blue-300 flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600"></div>
+                                <span class="text-xs font-medium text-gray-700" data-translate="blue">Blue</span> <span
+                                    class="text-gray-300">○</span>
+                            </button> <button onclick="setTheme('purple')"
+                                class="theme-btn theme-purple p-4 rounded-xl border-2 border-gray-200 hover:border-purple-300 flex flex-col items-center gap-2">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600">
+                                </div><span class="text-xs font-medium text-gray-700"
+                                    data-translate="purple">Purple</span> <span class="text-gray-300">○</span>
+                            </button>
+                        </div>
+                    </div><!-- Settings Options -->
+                    <div class="glass-card p-4 mb-4"><button onclick="showFeedbackModal()"
+                            class="w-full flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition">
+                            <div class="flex items-center gap-3"><span class="text-2xl">💬</span> <span
+                                    class="font-medium text-gray-800" data-translate="feedback">Feedback &amp;
+                                    Suggestions</span>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button> <button onclick="showAppInfo()"
+                            class="w-full flex items-center justify-between p-3 hover:bg-gray-50 rounded-xl transition">
+                            <div class="flex items-center gap-3"><span class="text-2xl">ℹ️</span> <span
+                                    class="font-medium text-gray-800" data-translate="appInfo">App Info</span>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div><!-- Logout Button --> <button onclick="logout()"
+                        class="glass-card w-full p-4 flex items-center justify-center gap-3 text-red-600 font-semibold mb-4 hover:bg-red-50 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg><span data-translate="logout">Logout</span> </button>
+                </div>
+            </div><!-- Profile Screen -->
+            <div id="profile" class="screen">
+                <div class="px-4 pt-6">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('settings')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white">👤 <span data-translate="myProfile">My Profile</span>
+                        </h1>
+                    </div><!-- Profile Header -->
+                    <div class="glass-card p-6 mb-4 text-center">
+                        <div
+                            class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-white text-4xl font-bold shadow-lg">
+                            R
+                        </div>
+                        <h2 class="text-xl font-bold text-gray-800 mb-1" data-translate="userName">Ramaiah Garu</h2>
+                        <p class="text-gray-500 text-sm">Farmer ID: FRM2024001245</p><button
+                            class="mt-4 bg-amber-100 text-amber-700 px-4 py-2 rounded-lg text-sm font-medium"
+                            data-translate="editProfile"> Edit Profile </button>
+                    </div>
+                </div>
+            </div><!-- Voice Assistant Screen -->
+            <div id="voiceAssistant" class="screen">
+                <div class="px-4 pt-6 h-full flex flex-col">
+                    <div class="flex items-center gap-3 mb-6"><button onclick="showScreen('dashboard')"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 19l-7-7 7-7" />
+                            </svg></button>
+                        <h1 class="text-xl font-bold text-white" data-translate="voiceAssistant">🎤 Voice Assistant</h1>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center justify-center"><!-- Voice Animation -->
+                        <div class="relative mb-8">
+                            <div class="w-32 h-32 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center mic-btn cursor-pointer"
+                                onclick="toggleVoice()">
+                                <svg id="micIcon" class="w-16 h-16 text-white" fill="currentColor" viewbox="0 0 24 24">
+                                    <path
+                                        d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z" />
+                                </svg>
+                            </div>
+                            <div class="absolute inset-0 rounded-full border-4 border-amber-400/30 animate-ping"></div>
+                        </div>
+                        <p id="voiceStatus" class="text-white text-lg mb-2" data-translate="tapToSpeak">Tap to speak</p>
+                        <p class="text-amber-200 text-sm text-center px-8" data-translate="voiceHelp">Ask me anything
+                            about farming, weather, crops, or navigate the app!</p>
+                    </div>
+                </div>
+            </div><!-- Bottom Navigation -->
+            <nav id="bottomNav"
+                class="absolute bottom-0 left-0 right-0 bg-white shadow-lg rounded-t-3xl px-4 py-4 z-50 hidden">
+                <div class="flex items-center justify-around"><button onclick="showScreen('dashboard')"
+                        class="nav-item flex flex-col items-center gap-1 active">
+                        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                        </svg><span class="text-xs" data-translate="home">Home</span> </button> <button
+                        onclick="showScreen('market')" class="nav-item flex flex-col items-center gap-1 text-gray-500">
+                        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                        </svg><span class="text-xs" data-translate="market">Market</span> </button> <button
+                        onclick="showScreen('community')"
+                        class="nav-item flex flex-col items-center gap-1 text-gray-500">
+                        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                        </svg><span class="text-xs" data-translate="community">Community</span> </button> <button
+                        onclick="showScreen('weather')" class="nav-item flex flex-col items-center gap-1 text-gray-500">
+                        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z" />
+                        </svg><span class="text-xs" data-translate="weatherShort">Weather</span> </button> <button
+                        onclick="showScreen('settings')"
+                        class="nav-item flex flex-col items-center gap-1 text-gray-500">
+                        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+                            <path
+                                d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z" />
+                        </svg><span class="text-xs" data-translate="settings">Settings</span> </button>
+                </div>
+            </nav><!-- Feedback Modal -->
+            <div id="feedbackModal"
+                class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+                <div class="glass-card max-w-md w-full p-6 animate-scale-in">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">💬 <span data-translate="feedback">Feedback</span>
+                        </h3><button onclick="closeFeedbackModal()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M6 18L18 6M6 6l12 12" />
+                            </svg></button>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4" data-translate="feedbackDesc">Your feedback matters to us!</p>
+                    <textarea data-translate-placeholder="feedbackPlaceholder" placeholder="Write your feedback here..."
+                        class="w-full h-32 px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-amber-500 resize-none mb-4"></textarea>
+                    <div class="flex gap-3"><button onclick="closeFeedbackModal()"
+                            class="flex-1 bg-gray-100 text-gray-700 font-medium py-3 rounded-xl"
+                            data-translate="cancel">Cancel</button> <button onclick="submitFeedback()"
+                            class="flex-1 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold py-3 rounded-xl"
+                            data-translate="submit">Submit</button>
+                    </div>
+                </div>
+            </div><!-- App Info Modal -->
+            <div id="appInfoModal"
+                class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+                <div class="glass-card max-w-md w-full p-6 animate-scale-in">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-gray-800">ℹ️ <span data-translate="appInfo">App Info</span>
+                        </h3><button onclick="closeAppInfo()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M6 18L18 6M6 6l12 12" />
+                            </svg></button>
+                    </div>
+                    <div class="text-center mb-4">
+                        <div
+                            class="w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg">
+                            <svg class="w-10 h-10 text-white" fill="currentColor" viewbox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-800 mb-1" data-translate="appTitle">FASAL MITRA</h4>
+                        <p class="text-sm text-gray-500 mb-4">Version 1.0.0</p>
+                    </div><button onclick="closeAppInfo()"
+                        class="w-full bg-amber-500 text-white font-semibold py-3 rounded-xl mt-4"
+                        data-translate="close">Close</button>
+                </div>
+            </div>
+        </div>
+        <script>
+            // Language Translations
+            const translations = {
+                te: {
+                    appTitle: 'FASAL MITRA',
+                    subtitle: "రైతుల విశ్వసనీయ సహచరుడు",
+                    goodMorning: '🌅 శుభోదయం',
+                    welcomeUser: 'రమయ్య గారు!',
+                    login: 'లాగిన్',
+                    videoTutorials: '📹 వీడియో ట్యుటోరియల్స్',
+                    tutorial1Title: 'మట్టి పాస్‌పోర్ట్ ఎలా ఉపయోగించాలి',
+                    tutorial1Desc: 'మీ మట్టి ఆరోగ్యాన్ని తనిఖీ చేయడం నేర్చుకోండి',
+                    tutorial2Title: 'AI పంట సిఫార  సు',
+                    tutorial2Desc: 'స్మార్ట్ వ్యవసాయ సూచనలు పొందండి',
+                    tutorial3Title: 'వ్యాధి గుర్తింపు గైడ్',
+                    tutorial3Desc: 'మొక్క వ్యాధులను స్కాన్ మరియు గుర్తించండి',
+                    tutorial4Title: 'మార్కెట్ కనెక్ట్ ట్యుటోరియల్',
+                    tutorial4Desc: 'పంటలను సులభంగా కొనండి మరియు అమ్మండి',
+                    tutorialViews: 'వీక్షణలు',
+                    mobileNumber: 'మొబైల్ నంబర్',
+                    mobileNumberPlaceholder: '10 అంకెల నంబర్ నమోదు చేయండి',
+                    password: 'పాస్‌వర్డ్',
+                    passwordPlaceholder: 'పాస్‌వర్డ్ నమోదు చేయండి',
+                    forgotPassword: '   ాస్‌వర్డ్ మర్చిపోయారా?',
+                    quickServices: '🚀 త్వరిత సేవలు',
+                    soilPassport: 'మట్ట    పాస్‌పోర్ట్',
+                    soilPassportDesc: 'పూ  ్తి భూమి డేటా',
+                    farmerCommunity: 'రైతు సంఘం',
+                    communityDesc: 'కనెక్ట్ & నే  ్చ   కోండి',
+                    farmConnect: 'ఫార్మ్ కనెక్ట్',
+                    farmConnectDesc: 'కొను & అమ్ము',
+                    equipmentRental: 'పరి   రాల అద్దె',
+                    rentalDesc: '  ులభ బుకింగ్',
+                    wasteToEnergy: 'వ్యర్థాలను శక్తిగా',
+                    wasteDesc: '₹500-2000 సంపాదించండి',
+                    cropRecommendation: 'పంట సిఫారసు',
+                    cropRecoDesc: 'AI ఆధారిత',
+                    diseaseDetection: 'వ్యాధి   ుర్తింపు',
+                    diseaseDesc: 'ఫోటో స్కాన్',
+                    weatherReport: 'వాతావరణ నివేదిక',
+                    weatherDesc: '7 రోజుల అంచనా',
+                    todayMarket: '📊 నేటి మార్కెట్ ధరలు',
+                    live: 'లైవ్',
+                    rice: 'వరి',
+                    corn: 'మొక్కజొన్న',
+                    groundnut: 'వేర  శనగ',
+                    soilHealth: '  ీ మట్టి ఆరోగ్యం',
+                    veryGood: 'చాలా మంచిది!',
+                    healthScore: 'ఆరోగ్య స్కోరు',
+                    bestCrops: 'మీ మట్టికి అనుకూల పంటలు',
+                    paddy: 'వరి',
+                    cotton: 'పత్తి',
+                    sugarcane: 'చెరకు',
+                    best: 'బెస్ట్',
+                    good: 'మంచిది',
+                    home: 'హోమ్',
+                    market: 'మార్కెట్',
+                    community: 'సంఘం',
+                    weatherShort: 'వాతావరణం',
+                    settings: 'సెట     టి  గ్‌  ు',
+                    chooseLanguage: 'భాష ఎంచుకోండి',
+                    changeTheme: 'థీమ్ మార్చండి',
+                    feedback: 'అభిప్రాయం & సూచనలు',
+                    appInfo: 'యాప్ సమాచారం',
+                    logout: 'లాగౌట్',
+                    myProfile: 'నా ప్రొఫైల్',
+                    weatherAlerts: 'వాతావరణ హెచ్చరికలు',
+                    soilPassportTitle: '📋 మట్టి పాస్‌పోర్ట్',
+                    enterDetails: 'మీ పొలం వివరాలు నమోదు చేయండి',
+                    location: '📍 ప్రాంతం / జి  ్లా',
+                    selectDistrict: 'జిల్లా ఎంచుకోండి',
+                    getRecommendation: 'AI సిఫారసు పొందండి',
+                    aiRecommendation: 'AI సిఫారసు',
+                    uploadPhoto: 'మొక్క ఫోటో అప్‌లోడ్ చేయండి',
+                    tapUpload: '  ప్‌లోడ్ చేయడాన   కి లేదా ఫోటో తీయడానికి నొక్కండి',
+                    gallery: 'గ్యాలరీ',
+                    camera: 'కెమెరా',
+                    sunnyClear: 'ఎండగా & స్పష్టంగా',
+                    sevenDayForecast: '📅 7-రోజుల అంచనా',
+                    today: 'ఈరోజు',
+                    sunny: 'ఎండగా',
+                    heavyRainAlert: 'భారీ వర్షం హెచ్చరిక!',
+                    activeNow: 'ప్రస్తుతం సక్రియం • కృష్ణా జిల్లా',
+                    heavyRainDesc: 'రాబోయే 24-48 గంట  ్లో భ  రీ వర్షం అవకాశం. అవసరమైన జాగ్రత్తలు తీసుకోండి.',
+                    userName: 'రమయ్య గారు',
+                    editProfile: 'ప్రొఫైల్ సవరి  చండి',
+                    voiceAssistant: '🎤   ాయిస్ అసిస్ట  ంట్',
+                    tapToSpeak: 'మాట్లాడటానికి నొక్కండి',
+                    voiceHelp: 'వ్యవసాయం, వాతావరణం, పంటలు లేదా య   ప్ నావిగేట్ చేయడం గురించి ఏదైనా అడగండి!',
+                    askQuestion: 'ప్రశ్న అడగండి లేదా చిట్కాలు షేర్ చేయండి...',
+                    searchCrops: 'పంటలు, ఉత్పత్తులు శోధించండి...',
+                    green: 'ఆకుపచ్చ',
+                    blue: 'నీలం',
+                    purple: '  దా',
+                    feedbackDesc: '   ీ అభిప్రాయం మాకు చాలా ముఖ్యం!',
+                    feedbackPlaceholder: 'మీ అభిప్రాయాన్ని ఇక్కడ వ్రాయండి...',
+                    cancel: 'రద్ద   చేయండ  ',
+                    submit: 'సమర  పించండి',
+                    close: 'మూసివేయండి',
+                    weatherQuick: 'ఎండగా • విజయవాడ',
+                    humidity: 'తేమ',
+                    wind: 'గాలి'
+                },
+                hi: {
+                    appTitle: 'रैथु म  त्र',
+                    subtitle: "किसान का विश्वसनीय साथी",
+                    goodMorning: '🌅 सुप्रभात',
+                    welcomeUser: 'रमैया जी!',
+                    login: 'लॉगिन',
+                    mobileNumber: 'मोबाइल नंबर',
+                    mobileNumberPlaceholder: '10 अंकों का नंबर दर्ज करें',
+                    password: 'पास     ्ड',
+                    passwordPlaceholder: 'पासवर्ड दर्ज करें',
+                    forgotPassword: 'पासवर्ड भूल गए?',
+                    quickServices: '🚀 त्वरित सेवाएं',
+                    soilPassport: 'मिट्टी पासपोर्ट',
+                    soilPassportDesc: 'पूर्ण भूमि डेटा',
+                    farmerCommunity: 'किसान समुदाय',
+                    communityDesc: 'जुड़ें और सीखें',
+                    farmConnect: 'फार्म कनेक्ट',
+                    farmConnectDesc: 'खरीदें और बेचें',
+                    equipmentRental: '   पकरण किराया',
+                    rentalDesc: 'आसान   ुकिंग',
+                    wasteToEnergy: '   चरे से ऊर्जा',
+                    wasteDesc: '₹500-2000 कमाएं',
+                    cropRecommendation: 'फसल सिफारिश',
+                    cropRecoDesc: 'AI संचालित',
+                    diseaseDetection: 'रोग पहचान',
+                    diseaseDesc: 'फोटो स्कैन',
+                    weatherReport: 'मौसम रिपोर्ट',
+                    weatherDesc: '7 दिन का पूर्वानुमान',
+                    todayMarket: '📊 आज की बा   ार कीमतें',
+                    live: 'लाइव',
+                    rice: 'चावल',
+                    corn: 'मक्का',
+                    groundnut: 'मूंगफली',
+                    soilHealth: 'आपकी मिट्टी का स्वास्थ्य',
+                    veryGood: 'बहुत अच्छा!',
+                    healthScore: 'स्वास्थ्य स्कोर',
+                    bestCrops: 'आपकी मिट्टी के लिए सर्वोत्तम फसलें',
+                    paddy: 'धान',
+                    cotton: 'कपास',
+                    sugarcane: 'गन्ना',
+                    best: 'सर्वश्रेष्  ',
+                    good: '   च्छा',
+                    home: 'होम',
+                    market: 'बाजार',
+                    community: 'समुदाय',
+                    weatherShort: 'मौसम',
+                    settings: 'सेटिंग्स',
+                    chooseLanguage: 'भाषा चुनें',
+                    changeTheme: 'थीम बद  ें',
+                    feedback: 'प्रतिक्रिया और सुझाव',
+                    appInfo: 'ऐप जानकारी',
+                    logout: 'लॉगआउट',
+                    myProfile: 'मेरी प्रोफ़ाइल',
+                    weatherAlerts: 'मौसम चेतावनी',
+                    soilPassportTitle: '📋 मिट्टी पासपोर्ट',
+                    enterDetails: 'अ  ने खेत का विवरण दर्ज करें',
+                    location: '📍 स्थान / जिला',
+                    selectDistrict: 'ज   ला चुनें',
+                    getRecommendation: 'AI सिफ   र   श प्राप्त करें',
+                    aiRecommendation: 'AI सिफारिश',
+                    uploadPhoto: 'पौधे की फोटो अपलोड करें',
+                    tapUpload: 'अपलोड करने या फोटो लेने के लिए टैप करें',
+                    gallery: 'गैलरी',
+                    camera: 'कै  रा',
+                    sunnyClear: 'धूप और साफ',
+                    sevenDayForecast: '📅 7-दिन का पूर्वानुमान',
+                    today: 'आज',
+                    sunny: 'धूप',
+                    heavyRainAlert: 'भारी बारिश की चेतावनी!',
+                    activeNow: 'अभी सक्रिय • कृष्णा जिला',
+                    heavyRainDesc: '   गले 24-48 घंटों में भारी बारिश की संभावना। आवश्यक सावधानी बरतें।',
+                    userName: 'रमैया जी',
+                    editProfile: 'प्  ोफ़ाइल संप   द   त करें',
+                    voiceAssistant: '🎤 वॉइस असिस्टेंट',
+                    tapToSpeak: 'बोलने के लिए टैप करें',
+                    voiceHelp: 'खेती, मौसम, फसलों या   प नेव     ेट करने के बारे में कुछ भ   पूछें!',
+                    askQuestion: 'प्रश्न पूछें या सुझाव साझा करें...',
+                    searchCrops: '   सलें, उत्पाद खोजें...',
+                    green: 'ह  ा',
+                    blue: 'नीला',
+                    purple: 'बैंगनी',
+                    feedbackDesc: 'आपकी प्र   िक्  िया हमारे लिए महत्वपूर्ण है!',
+                    feedbackPlaceholder: 'अपनी प्रतिक्रिया यहां लिखें...',
+                    cancel: '   द्द करें',
+                    submit: 'जमा करें',
+                    close: 'बंद करें',
+                    weatherQuick: 'धूप • विजयवाड़ा',
+                    humidity: 'नमी',
+                    wind: 'हवा'
+                },
+                en: {
+                    appTitle: 'FASAL MITRA',
+                    subtitle: "Farmer's Trusted Companion",
+                    goodMorning: '🌅 Good Morning',
+                    welcomeUser: 'Ramaiah Garu!',
+                    login: 'Login',
+                    videoTutorials: '📹 Video Tutorials',
+                    tutorial1Title: 'How to Use Soil Passport',
+                    tutorial1Desc: 'Learn to check your soil health',
+                    tutorial2Title: 'AI Crop Recommendation',
+                    tutorial2Desc: 'Get smart farming suggestions',
+                    tutorial3Title: 'Disease Detection Guide',
+                    tutorial3Desc: 'Scan and identify plant diseases',
+                    tutorial4Title: 'Market Connect Tutorial',
+                    tutorial4Desc: 'Buy & sell crops easily',
+                    tutorialViews: 'views',
+                    mobileNumber: 'Mobile Number',
+                    mobileNumberPlaceholder: 'Enter 10 digit number',
+                    password: 'Password',
+                    passwordPlaceholder: 'Enter password',
+                    forgotPassword: 'Forgot Password?',
+                    quickServices: '🚀 Quick Services',
+                    soilPassport: 'Soil Passport',
+                    soilPassportDesc: 'Complete Land Data',
+                    farmerCommunity: 'Farmer Community',
+                    communityDesc: 'Connect & Learn',
+                    farmConnect: 'Farm Connect',
+                    farmConnectDesc: 'Buy & Sell',
+                    equipmentRental: 'Equipment Rental',
+                    rentalDesc: 'Easy Booking',
+                    wasteToEnergy: 'Waste to Energy',
+                    wasteDesc: 'Earn ₹500-2000',
+                    cropRecommendation: 'Crop Recommendation',
+                    cropRecoDesc: 'AI Powered',
+                    diseaseDetection: 'Disease Detection',
+                    diseaseDesc: 'Photo Scan',
+                    weatherReport: 'Weather Report',
+                    weatherDesc: '7 Day Forecast',
+                    todayMarket: '📊 Today\'s Market Prices',
+                    live: 'Live',
+                    rice: 'Rice',
+                    corn: 'Corn',
+                    groundnut: 'Groundnut',
+                    soilHealth: 'Your Soil Health',
+                    veryGood: 'Very Good!',
+                    healthScore: 'Health Score',
+                    bestCrops: 'Best Crops for Your Soil',
+                    paddy: 'Paddy',
+                    cotton: 'Cotton',
+                    sugarcane: 'Sugarcane',
+                    best: 'Best',
+                    good: 'Good',
+                    home: 'Home',
+                    market: 'Market',
+                    community: 'Community',
+                    weatherShort: 'Weather',
+                    settings: 'Settings',
+                    chooseLanguage: 'Choose Language',
+                    changeTheme: 'Change Theme',
+                    feedback: 'Feedback & Suggestions',
+                    appInfo: 'App Info',
+                    logout: 'Logout',
+                    myProfile: 'My Profile',
+                    weatherAlerts: 'Weather Alerts',
+                    soilPassportTitle: '📋 Soil Passport',
+                    enterDetails: 'Enter Your Farm Details',
+                    location: '📍 Location / District',
+                    selectDistrict: 'Select District',
+                    getRecommendation: 'Get AI Recommendation',
+                    aiRecommendation: 'AI Recommendation',
+                    uploadPhoto: 'Upload Plant Photo',
+                    tapUpload: 'Tap to upload or take photo',
+                    gallery: 'Gallery',
+                    camera: 'Camera',
+                    sunnyClear: 'Sunny & Clear',
+                    sevenDayForecast: '📅 7-Day Forecast',
+                    today: 'Today',
+                    sunny: 'Sunny',
+                    heavyRainAlert: 'Heavy Rain Alert!',
+                    activeNow: 'Active Now • Krishna District',
+                    heavyRainDesc: 'Heavy rainfall expected in the next 24-48 hours. Take necessary precautions.',
+                    userName: 'Ramaiah Garu',
+                    editProfile: 'Edit Profile',
+                    voiceAssistant: '🎤 Voice Assistant',
+                    tapToSpeak: 'Tap to speak',
+                    voiceHelp: 'Ask me anything about farming, weather, crops, or navigate the app!',
+                    askQuestion: 'Ask a question or share tips...',
+                    searchCrops: 'Search crops, products...',
+                    green: 'Green',
+                    blue: 'Blue',
+                    purple: 'Purple',
+                    feedbackDesc: 'Your feedback matters to us!',
+                    feedbackPlaceholder: 'Write your feedback here...',
+                    cancel: 'Cancel',
+                    submit: 'Submit',
+                    close: 'Close',
+                    weatherQuick: 'Sunny • Vijayawada',
+                    humidity: 'Humidity',
+                    wind: 'Wind'
+                }
+            };
+
+            // Default Config
+            const defaultConfig = {
+                app_title: 'FASAL MITRA',
+                welcome_message: 'Ramaiah గారు!',
+                primary_color: '#f59e0b',
+                secondary_color: '#1a472a',
+                text_color: '#1f2937',
+                surface_color: '#ffffff',
+                accent_color: '#10b981'
+            };
+
+            let config = { ...defaultConfig };
+            let currentLanguage = 'te';
+
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (newConfig) => {
+                        config = { ...defaultConfig, ...newConfig };
+                        applyConfig();
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.primary_color || defaultConfig.primary_color,
+                                set: (value) => {
+                                    config.primary_color = value;
+                                    window.elementSdk.setConfig({ primary_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.secondary_color || defaultConfig.secondary_color,
+                                set: (value) => {
+                                    config.secondary_color = value;
+                                    window.elementSdk.setConfig({ secondary_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.surface_color || defaultConfig.surface_color,
+                                set: (value) => {
+                                    config.surface_color = value;
+                                    window.elementSdk.setConfig({ surface_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.text_color || defaultConfig.text_color,
+                                set: (value) => {
+                                    config.text_color = value;
+                                    window.elementSdk.setConfig({ text_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.accent_color || defaultConfig.accent_color,
+                                set: (value) => {
+                                    config.accent_color = value;
+                                    window.elementSdk.setConfig({ accent_color: value });
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ['app_title', config.app_title || defaultConfig.app_title],
+                        ['welcome_message', config.welcome_message || defaultConfig.welcome_message]
+                    ])
+                });
+            }
+
+            function applyConfig() {
+                const appTitle = document.getElementById('appTitle');
+                const welcomeMsg = document.getElementById('welcomeMsg');
+
+                if (appTitle) appTitle.textContent = config.app_title || defaultConfig.app_title;
+                if (welcomeMsg) welcomeMsg.textContent = config.welcome_message || defaultConfig.welcome_message;
+
+                // Apply colors to gradient buttons
+                document.querySelectorAll('.gradient-btn').forEach(btn => {
+                    btn.style.background = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color} 0%, ${config.primary_color || defaultConfig.primary_color}dd 100%)`;
+                });
+
+                // Apply surface color to glass cards
+                document.querySelectorAll('.glass-card').forEach(card => {
+                    card.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+                });
+            }
+
+            // Screen Navigation
+            function showScreen(screenId) {
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                document.getElementById(screenId).classList.add('active');
+
+                // Show/hide bottom nav
+                const bottomNav = document.getElementById('bottomNav');
+                if (screenId === 'loginScreen') {
+                    bottomNav.classList.add('hidden');
+                } else {
+                    bottomNav.classList.remove('hidden');
+                }
+
+                // Update nav active state
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                    item.classList.add('text-gray-500');
+                });
+            }
+
+            // Language Selection
+            function setLanguage(lang) {
+                currentLanguage = lang;
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.remove('bg-amber-500');
+                    btn.classList.add('bg-white/20');
+                });
+                event.target.classList.remove('bg-white/20');
+                event.target.classList.add('bg-amber-500');
+
+                // Update all translated text
+                updateLanguage();
+            }
+
+            // Change Language from Settings
+            function changeLanguage(lang) {
+                currentLanguage = lang;
+
+                // Update all language options
+                document.querySelectorAll('.lang-option').forEach(btn => {
+                    btn.classList.remove('border-amber-500', 'bg-amber-50');
+                    btn.classList.add('border-gray-200');
+                    btn.querySelector('span:last-child').textContent = '○';
+                    btn.querySelector('span:last-child').classList.remove('text-amber-600');
+                    btn.querySelector('span:last-child').classList.add('text-gray-300');
+                });
+
+                // Update selected option
+                const selectedOption = document.querySelector(`.lang-option-${lang}`);
+                if (selectedOption) {
+                    selectedOption.classList.add('border-amber-500', 'bg-amber-50');
+                    selectedOption.classList.remove('border-gray-200');
+                    selectedOption.querySelector('span:last-child').textContent = '✓';
+                    selectedOption.querySelector('span:last-child').classList.add('text-amber-600');
+                    selectedOption.querySelector('span:last-child').classList.remove('text-gray-300');
+                }
+
+                // Update login screen language buttons
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    if (btn.getAttribute('data-lang') === lang) {
+                        btn.classList.remove('bg-white/20');
+                        btn.classList.add('bg-amber-500');
+                    } else {
+                        btn.classList.remove('bg-amber-500');
+                        btn.classList.add('bg-white/20');
+                    }
+                });
+
+                updateLanguage();
+            }
+
+            // Theme Switching
+            let currentTheme = 'green';
+
+            function setTheme(theme) {
+                currentTheme = theme;
+                document.querySelectorAll('.theme-btn').forEach(btn => {
+                    btn.classList.remove('border-green-500', 'border-blue-500', 'border-purple-500', 'bg-green-50', 'bg-blue-50', 'bg-purple-50');
+                    btn.classList.add('border-gray-200');
+                    btn.querySelector('span:last-child').textContent = '○';
+                    btn.querySelector('span:last-child').classList.remove('text-green-600', 'text-blue-600', 'text-purple-600');
+                    btn.querySelector('span:last-child').classList.add('text-gray-300');
+                });
+
+                const selectedBtn = document.querySelector(`.theme-${theme}`);
+                if (selectedBtn) {
+                    selectedBtn.classList.remove('border-gray-200');
+                    selectedBtn.querySelector('span:last-child').textContent = '✓';
+                    selectedBtn.querySelector('span:last-child').classList.remove('text-gray-300');
+                }
+
+                const appContainer = document.querySelector('.app-container');
+
+                if (theme === 'green') {
+                    appContainer.style.background = 'linear-gradient(135deg, #1a472a 0%, #2d5a3d 50%, #1a472a 100%)';
+                    selectedBtn.classList.add('border-green-500', 'bg-green-50');
+                    selectedBtn.querySelector('span:last-child').classList.add('text-green-600');
+                } else if (theme === 'blue') {
+                    appContainer.style.background = 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e3a8a 100%)';
+                    selectedBtn.classList.add('border-blue-500', 'bg-blue-50');
+                    selectedBtn.querySelector('span:last-child').classList.add('text-blue-600');
+                } else if (theme === 'purple') {
+                    appContainer.style.background = 'linear-gradient(135deg, #581c87 0%, #9333ea 50%, #581c87 100%)';
+                    selectedBtn.classList.add('border-purple-500', 'bg-purple-50');
+                    selectedBtn.querySelector('span:last-child').classList.add('text-purple-600');
+                }
+            }
+
+            // Feedback Modal
+            function showFeedbackModal() {
+                document.getElementById('feedbackModal').classList.remove('hidden');
+            }
+
+            function closeFeedbackModal() {
+                document.getElementById('feedbackModal').classList.add('hidden');
+            }
+
+            function submitFeedback() {
+                const t = translations[currentLanguage];
+                const modal = document.getElementById('feedbackModal');
+                modal.innerHTML = `
+        <div class="glass-card max-w-md w-full p-6 animate-scale-in text-center">
+          <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
+            <svg class="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">${currentLanguage === 'te' ? 'ధన్యవాదాలు!' : currentLanguage === 'hi' ? 'धन्यवाद!' : 'Thank You!'}</h3>
+          <p class="text-gray-600 mb-4">${currentLanguage === 'te' ? 'మీ అభిప్రాయం విజయవ   తంగా సమర్పించబడింది.' : currentLanguage === 'hi' ? '  पकी प   रतिक्रिय     सफलतापूर्वक सबमिट की गई।' : 'Your feedback has been submitted successfully.'}</p>
+          <button onclick="closeFeedbackModal()" class="bg-green-600 text-white font-semibold px-8 py-3 rounded-xl">${currentLanguage === 'te' ? 'పూర్తి' : currentLanguage === 'hi' ? 'पूर्ण' : 'Done'}</button>
+        </div>
+      `;
+
+                setTimeout(() => {
+                    closeFeedbackModal();
+                    setTimeout(() => {
+                        location.reload();
+                    }, 300);
+                }, 2000);
+            }
+
+            // App Info Modal
+            function showAppInfo() {
+                document.getElementById('appInfoModal').classList.remove('hidden');
+            }
+
+            function closeAppInfo() {
+                document.getElementById('appInfoModal').classList.add('hidden');
+            }
+
+            // Logout
+            function logout() {
+                const t = translations[currentLanguage];
+                const message = currentLanguage === 'te' ? 'మ  ర    లాగౌట్ చేయాలనుకుంట  న్నారా?' :
+                    currentLanguage === 'hi' ? 'क्या आप लॉगआउट क  ना चाहते हैं?' :
+                        'Do you want to logout?';
+
+                const confirmed = window.confirm(message);
+                if (confirmed) {
+                    showScreen('loginScreen');
+                }
+            }
+
+            // Update Language Function
+            function updateLanguage() {
+                const t = translations[currentLanguage];
+
+                // Update page title
+                const pageTitle = document.getElementById('pageTitle');
+                if (pageTitle) {
+                    pageTitle.textContent = 'FASAL MITRA - Farmer App';
+                }
+
+                // Update all elements with data-translate attribute
+                document.querySelectorAll('[data-translate]').forEach(el => {
+                    const key = el.getAttribute('data-translate');
+                    if (t[key]) {
+                        el.textContent = t[key];
+                    }
+                });
+
+                // Update placeholders
+                document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-translate-placeholder');
+                    if (t[key]) {
+                        el.placeholder = t[key];
+                    }
+                });
+            }
+
+            // Crop Recommendation Result
+            function showCropResult() {
+                document.getElementById('cropResult').classList.remove('hidden');
+            }
+
+            // Disease Detection Upload Simulation
+            function simulateUpload() {
+                const t = translations[currentLanguage];
+                const uploadArea = document.getElementById('uploadArea');
+                uploadArea.innerHTML = `
+        <div class="text-5xl mb-3">📸</div>
+        <p class="text-green-600 font-medium">${currentLanguage === 'te' ? 'ఫోటో అప్‌లోడ్ చేయబడింది!' : currentLanguage === 'hi' ? 'फोटो अपलोड हो गई!' : 'Photo uploaded!'}</p>
+        <p class="text-sm text-gray-400">${currentLanguage === 'te' ? 'విశ్లేషిస్తోంది...' : currentLanguage === 'hi' ? 'विश्  ेषण कर रहे हैं...' : 'Analyzing...'}</p>
+      `;
+            }
+
+            // Voice Assistant
+            let isListening = false;
+
+            function toggleVoice() {
+                const t = translations[currentLanguage];
+                isListening = !isListening;
+                const status = document.getElementById('voiceStatus');
+
+                if (isListening) {
+                    status.textContent = '🔴 ' + (currentLanguage === 'te' ? 'వింటోంది...' : currentLanguage === 'hi' ? 'सुन रहे हैं...' : 'Listening...');
+                    status.classList.add('animate-pulse');
+
+                    setTimeout(() => {
+                        isListening = false;
+                        status.textContent = currentLanguage === 'te' ? 'ప్రాసెస్ చేస్తోంది...' : currentLanguage === 'hi' ? 'प्रोसेस कर रहे हैं...' : 'Processing...';
+                        status.classList.remove('animate-pulse');
+
+                        setTimeout(() => {
+                            status.textContent = t.tapToSpeak;
+                        }, 1000);
+                    }, 3000);
+                } else {
+                    status.textContent = t.tapToSpeak;
+                    status.classList.remove('animate-pulse');
+                }
+            }
+
+            // Video Player
+            function playVideo(videoId) {
+                const t = translations[currentLanguage];
+                const videoTitles = {
+                    1: t.tutorial1Title || 'How to Use Soil Passport',
+                    2: t.tutorial2Title || 'AI Crop Recommendation',
+                    3: t.tutorial3Title || 'Disease Detection Guide',
+                    4: t.tutorial4Title || 'Market Connect Tutorial'
+                };
+
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4';
+                modal.innerHTML = `
+        <div class="w-full max-w-2xl">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-white">${videoTitles[videoId]}</h3>
+            <button onclick="this.closest('.fixed').remove()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <div class="relative bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl aspect-video flex items-center justify-center">
+            <div class="text-center text-white p-8">
+              <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-white/20 flex items-center justify-center">
+                <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+              <p class="text-lg font-medium mb-2">${currentLanguage === 'te' ? 'వీడియో ప్లేయర్ (డెమో)' : currentLanguage === 'hi' ? 'वीडियो प्लेयर (डेमो)' : 'Video Player (Demo)'}</p>
+              <p class="text-sm text-white/70">${currentLanguage === 'te' ? 'వీడియో కంటెంట్ ఇక్కడ ప్రదర్శించబడుతుంది' : currentLanguage === 'hi' ? 'वीडियो सामग्री यहां प्रदर्शित होगी' : 'Video content will be displayed here'}</p>
+            </div>
+          </div>
+          <div class="mt-4 glass-card p-4 rounded-xl">
+            <p class="text-sm text-gray-600">
+              ${currentLanguage === 'te' ? 'ఈ ట్యుటోరియల్ మీకు ' + videoTitles[videoId] + ' గురించి పూర్తి సమాచారం అందిస్తుంది.' :
+                        currentLanguage === 'hi' ? 'यह ट्यूटोरियल आपको ' + videoTitles[videoId] + ' के बारे में पूरी जानकारी देगा।' :
+                            'This tutorial will guide you through ' + videoTitles[videoId] + '.'}
+            </p>
+          </div>
+        </div>
+      `;
+                document.body.appendChild(modal);
+            }
+
+            // Initialize
+            applyConfig();
+            updateLanguage();
+        </script>
+    </div>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9c600753a5263aec',t:'MTc2OTc2NjI0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
